@@ -33,6 +33,32 @@ Run the checks with:
 
     python -m unittest -v test_lab
 
+## New one-week assignment: motion primitive A* (student scaffold)
+
+**See [MOTION_PRIMITIVES_STUDENT_GUIDE.md](MOTION_PRIMITIVES_STUDENT_GUIDE.md)**
+for the exact task, examples, hints and Monday–Friday schedule.
+
+The Streamlit **Run planners** panel now includes a selectable **Motion Primitive A***
+planner and an eight-heading **Start orientation** control. The plotting,
+primitive sequence display and transition validation are already wired up.
+The two existing planners continue to run normally.
+
+**Intentionally unfinished (student writes these):**
+
+- `motion_primitives.py`: seven `NotImplementedError` primitive functions,
+  already registered in a working `successors()` dispatcher.
+- `primitive_planner.py`: `primitive_astar()` with a clearly documented
+  `MotionPlan(states, actions)` return contract.
+
+The new planner displays a `TODO` message until implemented. This is expected.
+The student-specific tests also fail until it is implemented; run them separately:
+
+    python -m unittest -v test_motion_student
+
+The original working tests still run independently:
+
+    python -m unittest -v test_lab
+
 ## Map and path formats
 
 Map: axis-aligned PNG or PGM up to 250,000 cells. Each pixel is one cell.
