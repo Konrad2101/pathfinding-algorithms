@@ -69,37 +69,115 @@ def step_cost_if_clear(grid: Grid, source: tuple[int, int],
 
 def forward_one(grid: Grid, state: State) -> tuple[State, float] | None:
     """TODO F1: use DIRECTIONS[heading] and check one safe grid edge."""
-    raise NotImplementedError("TODO F1: implement forward_one() in motion_primitives.py")
+
+    x, y, heading = state #tuple unpacking
+    dx, dy = DIRECTIONS[heading]
+    new_x, new_y = x + dx, y + dy
+
+    cost = step_cost_if_clear(grid, (x, y), (new_x, new_y))
+
+    if cost is None:
+        return None
+
+    return ((new_x, new_y, heading), cost)
+
+    #raise NotImplementedError("TODO F1: implement forward_one() in motion_primitives.py")
 
 
 def forward_two(grid: Grid, state: State) -> tuple[State, float] | None:
     """TODO F2: move twice along the heading; check BOTH edges."""
-    raise NotImplementedError("TODO F2: implement forward_two() in motion_primitives.py")
+    
+    result_1 = forward_one(grid, state)
+
+    if result_1 is None:
+        return None
+
+    else:
+        value_1, value_2 = result_1
+        result_2 = forward_one(grid, value_1)
+
+        if result_2 is None:
+            return None
+        
+        final_1, final_2 = result_2
+        return (final_1, value_2 + final_2)
+    
+    #raise NotImplementedError("TODO F2: implement forward_two() in motion_primitives.py")
 
 
 def backward_one(grid: Grid, state: State) -> tuple[State, float] | None:
     """TODO B1: one step backward but keep heading unchanged; add penalty."""
-    raise NotImplementedError("TODO B1: implement backward_one() in motion_primitives.py")
+
+    x, y, heading = state 
+    dx, dy = DIRECTIONS[heading]
+    new_x, new_y = x - dx, y - dy
+    
+    cost = step_cost_if_clear(grid, (x, y), (new_x, new_y))
+    
+    if cost is None:
+        return None
+
+    cost *= REVERSE_COST_FACTOR
+
+    return ((new_x, new_y, heading), cost)
+
+    #raise NotImplementedError("TODO B1: implement backward_one() in motion_primitives.py")
 
 
 def rotate_left_45(grid: Grid, state: State) -> tuple[State, float] | None:
     """TODO L45: same cell; new heading is (heading + 1) % 8."""
-    raise NotImplementedError("TODO L45: implement rotate_left_45() in motion_primitives.py")
+
+    x, y, heading = state 
+    new_heading = (heading + 1) % 8
+    cost = grid.res * TURN_COST_FACTOR
+    return ((x, y, new_heading), cost)
+
+    #raise NotImplementedError("TODO L45: implement rotate_left_45() in motion_primitives.py")
 
 
 def rotate_right_45(grid: Grid, state: State) -> tuple[State, float] | None:
     """TODO R45: same cell; new heading is (heading - 1) % 8."""
-    raise NotImplementedError("TODO R45: implement rotate_right_45() in motion_primitives.py")
+    
+    x, y, heading = state 
+    new_heading = (heading - 1) % 8
+    cost = grid.res * TURN_COST_FACTOR
+    return ((x, y, new_heading), cost)
+    
+    #raise NotImplementedError("TODO R45: implement rotate_right_45() in motion_primitives.py")
 
 
 def forward_left_45(grid: Grid, state: State) -> tuple[State, float] | None:
     """TODO FL45: rotate left first, then translate safely along new heading."""
-    raise NotImplementedError("TODO FL45: implement forward_left_45() in motion_primitives.py")
+    
+    result_1 = rotate_left_45(grid, state)
+    value_1, value_2 = result_1
+    result_2 = forward_one(grid, value_1)
+    
+    if result_2 is None:
+        return None
+    
+    else:
+        value_3, value_4 = result_2
+        return (value_3, value_2 + value_4)
+    
+    #raise NotImplementedError("TODO FL45: implement forward_left_45() in motion_primitives.py")
 
 
 def forward_right_45(grid: Grid, state: State) -> tuple[State, float] | None:
     """TODO FR45: rotate right first, then translate safely along new heading."""
-    raise NotImplementedError("TODO FR45: implement forward_right_45() in motion_primitives.py")
+    
+    result_1 = rotate_right_45(grid, state)
+    value_1, value_2 = result_1
+    result_2 = forward_one(grid, value_1)
+        
+    if result_2 is None:
+        return None
+        
+    else:
+        value_3, value_4 = result_2
+        return (value_3, value_2 + value_4)
+    
+    #raise NotImplementedError("TODO FR45: implement forward_right_45() in motion_primitives.py")
 
 
 PRIMITIVE_FUNCTIONS: dict[str, Callable[[Grid, State], tuple[State, float] | None]] = {
