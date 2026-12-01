@@ -1,5 +1,26 @@
 # Husky path lab
 
+A Python-based path planning project for the Husky mobile robot, developed in the research environment of the Technical University of Munich (TUM).
+
+The project implements and compares three path planning algorithms: A*, Weighted A*, and Motion Primitive A*. It includes occupancy-grid-based obstacle avoidance, path evaluation, collision checking, and interactive visualization through Streamlit.
+
+## Features
+
+- Implementation of A* and Weighted A* using an eight-connected grid.
+- Implementation of orientation-aware Motion Primitive A*.
+- Seven motion primitives for forward movement, backward movement, and rotation.
+- Collision checking that accounts for the robot's circular footprint.
+- Calculation of geometric path length and minimum obstacle clearance.
+- Evaluation of movement costs, including turning and reversing penalties.
+- Interactive visualization and comparison of planned and imported paths.
+- Automated unit tests and additional experimental scenarios.
+
+## Project status
+
+All three planning algorithms and the seven motion primitives have been implemented. All 11 automated tests passed during the completed local evaluation.
+
+The original student assignments and references to unfinished functions or TODO messages are retained below for documentation purposes. They describe the initial project scaffolding rather than the current implementation.
+
 Use Python 3.10 or newer. From this folder:
 
     python -m venv .venv
@@ -15,6 +36,48 @@ Open the local address printed by Streamlit.
 Choose "Compare saved paths" and keep "Use the two example paths" selected.
 The panel draws both routes immediately. Each unfinished metric displays TODO.
 Choose "Run planners" to set the start, goal and heuristic weight.
+
+## Implemented Algorithms
+
+**A\***
+
+A* searches for a geometrically shortest collision-free path using an eight-connected occupancy grid.
+
+It uses an octile-distance heuristic, a priority queue, accumulated path costs, and parent links to reconstruct the resulting route.
+
+**Weighted A\***
+
+Weighted A* extends A* by multiplying the heuristic by a configurable weight:
+
+f(n) = g(n) + w × h(n)
+
+Higher heuristic weights can prioritize goal-directed exploration, potentially reducing search effort at the expense of path optimality.
+
+**Motion Primitive A\***
+
+Motion Primitive A* extends the search state to include the robot's orientation:
+
+s = (x, y, heading)
+
+Eight discrete headings are supported, separated by 45°.
+
+The planner uses seven motion primitives:
+
+| Primitive | Description |
+|-----------|-------------|
+| `F1`      | Move forward one cell |
+| `F2`      | Move forward two cells |
+| `B1`      | Move backward one cell |
+| `L45`     | Rotate left by 45° |
+| `R45`     | Rotate right by 45° |
+| `FL45'    | Rotate left by 45°, then move forward |
+| `FR45`    | Rotate right by 45°, then move forward |
+
+The planner minimizes total movement costs, including geometric distance, turning penalties, and reversing penalties.
+
+It returns a sequence of robot states and corresponding motion primitives.
+
+The motion model is discrete: combined rotation-and-translation primitives do not represent continuous curved trajectories.
 
 ## Student tasks
 
@@ -59,6 +122,32 @@ The original working tests still run independently:
 
     python -m unittest -v test_lab
 
+## Experimental Evaluation
+
+The algorithms were evaluated using multiple occupancy maps and different planning configurations.
+
+The experiments included:
+- Navigation on completely open maps.
+- Collision-free navigation around obstacles.
+- Comparison of A* and Weighted A* under different heuristic weights.
+- Comparison of Motion Primitive A* with different initial orientations.
+- Evaluation of backward movement and turning penalties.
+- Unreachable-goal scenarios involving continuous obstacle walls.
+- Investigation of how robot footprint radius affects path feasibility.
+- Comparison of imported paths with respect to geometric length and obstacle clearance.
+
+The experiments demonstrated that Motion Primitive A* can produce different planning costs for routes with identical geometric lengths because the robot's orientation and maneuvering requirements affect the result.
+
+## Testing
+
+The implementation was validated using the original and extended unit test suites.
+
+Run both test suites using:
+
+    python -m unittest -v test_lab test_motion_student
+
+All 11 automated tests passed during the completed local evaluation.
+
 ## Map and path formats
 
 Map: axis-aligned PNG or PGM up to 250,000 cells. Each pixel is one cell.
@@ -78,3 +167,67 @@ uses the swept circle along the polyline on the supplied static map.
 
 The example aisle is 12 by 8 metres at 0.25 m/cell, with origin (0,0).
 The two example CSV routes pass on opposite sides of its central obstacle.
+
+## Project Structure
+
+| File | Description |
+|------|-------------|
+| exercises.py | A*, Weighted A*, path length, and minimum clearance |
+| motion_primitives.py | Seven motion primitives and successor generation |
+| primitive_planner.py | Orientation-aware Motion Primitive A* |
+| model.py | Occupancy grid and collision-checking functionality |
+| app.py | Interactive Streamlit interface |
+| test_lab.py | Original automated tests |
+| test_motion_student.py | Motion primitive and planner tests |
+| examples/ | Example occupancy maps and paths |
+
+## Limitations
+
+This project implements a simplified, discrete motion-planning model rather than a complete robot navigation and control system.
+
+The robot is represented by a circular footprint, and the algorithm does not explicitly consider acceleration, continuous vehicle dynamics, or detailed wheel kinematics.
+
+Turning and reversing penalties are predefined planning costs rather than experimentally measured energy consumption or execution times.
+
+Planning time and computational performance were not systematically benchmarked. Consequently, the current experimental results do not establish which planner is computationally fastest.
+
+## Authors and Contributors
+
+- Konrad Seiler — Implementation of A*, Weighted A*, and Motion Primitive A*; development of the seven motion primitives; path evaluation, testing, and experimental analysis.
+- Panagiotis Petropoulakis — Project conception and supervision; development and provision of the initial software framework, Streamlit integration, and testing infrastructure; technical guidance and feedback.
+
+## Affiliations
+
+- Chair of Computing in Civil and Building Engineering (CCBE), Technical University of Munich (TUM)
+- TUM Georg Nemetschek Institute (GNI), Technical University of Munich (TUM)
+
+## Acknowledgements
+
+We would like to acknowledge Prof. Dr.-Ing. André Borrmann for his academic guidance and institutional support.
+
+The project was developed within the academic and research environment of the Technical University of Munich, with support from the Chair of Computing in Civil and Building Engineering and the TUM Georg Nemetschek Institute.
+
+## Citation
+
+If you use or refer to this repository, please cite:
+
+    @software{seiler_petropoulakis_2026,
+      author = {Seiler, Konrad and Petropoulakis, Panagiotis},
+      title = {Husky Path Planning Lab: A*, Weighted A*, and Motion Primitive A*},
+      year = {2026},
+      url = {https://github.com/Konrad2101/pathfinding-algorithms},
+      note = {Python-based robot path planning and visualization}
+    }
+
+## References
+
+A* algorithm
+
+Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A Formal Basis for the Heuristic Determination of Minimum Cost Paths. IEEE Transactions on Systems Science and Cybernetics, 4(2), 100–107.
+
+(https://doi.org/10.1109/TSSC.1968.300136)
+
+Additional educational references
+
+- Red Blob Games – Introduction to A*
+- PythonRobotics – State Lattice Planning
