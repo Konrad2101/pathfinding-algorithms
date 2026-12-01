@@ -28,7 +28,7 @@ Use Python 3.10 or newer. From this folder:
     python -m pip install -r requirements.txt
     python -m streamlit run app.py
 
-On Windows PowerShell, activate with .\.venv\Scripts\Activate.ps1
+On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1`
 Open the local address printed by Streamlit.
 
 ## First run
@@ -99,9 +99,9 @@ Run the checks with:
 ## New one-week assignment: motion primitive A* (student scaffold)
 
 **See [MOTION_PRIMITIVES_STUDENT_GUIDE.md](MOTION_PRIMITIVES_STUDENT_GUIDE.md)**
-for the exact task, examples, hints and Monday–Friday schedule.
+for the exact task, examples, hints and Monday-Friday schedule.
 
-The Streamlit **Run planners** panel now includes a selectable **Motion Primitive A***
+The Streamlit **Run planners** panel now includes a selectable **Motion Primitive A\***
 planner and an eight-heading **Start orientation** control. The plotting,
 primitive sequence display and transition validation are already wired up.
 The two existing planners continue to run normally.
@@ -230,7 +230,7 @@ These repositories served as documentation references and were not used as sourc
 
 ## References
 
-- [Red Blob Games – Introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
+- [Red Blob Games - Introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
 - [YouTube - Video 1](https://www.youtube.com/watch?v=8Vva0bnMIEI)
 - [YouTube - Video 2](https://www.youtube.com/watch?v=bZkzH5x0SKU)
 - [YouTube - Video 3](https://www.youtube.com/watch?v=QR3U1dgc5RE)
