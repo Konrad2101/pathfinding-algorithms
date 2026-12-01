@@ -193,8 +193,8 @@ Planning time and computational performance were not systematically benchmarked.
 
 ## Authors and Contributors
 
-- Konrad Seiler — Implementation of A*, Weighted A*, and Motion Primitive A*; development of the seven motion primitives; path evaluation, testing, and experimental analysis.
-- Panagiotis Petropoulakis — Project conception and supervision; development and provision of the initial software framework, Streamlit integration, and testing infrastructure; technical guidance and feedback.
+- Konrad Seiler - Implementation of A*, Weighted A*, and Motion Primitive A*; development of the seven motion primitives; path evaluation, testing, and experimental analysis.
+- Panagiotis Petropoulakis - Project conception and supervision; development and provision of the initial software framework, Streamlit integration, and testing infrastructure; technical guidance and feedback.
 
 ## Affiliations
 
@@ -229,5 +229,5 @@ Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A Formal Basis for the Heuris
 
 Additional educational references
 
-- Red Blob Games – Introduction to A*
-- PythonRobotics – State Lattice Planning
+- Red Blob Games - Introduction to A*
+- PythonRobotics - State Lattice Planning
