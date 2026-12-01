@@ -219,15 +219,21 @@ If you use or refer to this repository, please cite:
       note = {Python-based robot path planning and visualization}
     }
 
+## README Inspiration
+
+The structure and presentation of this README, particularly the sections on authorship, affiliations, acknowledgements, and citations, were informed by the following repositories:
+
+- [VAMP MoveIt Planner Plugin - Anil Zeybek](https://github.com/anilzeybek/vamp-moveit-plunning-plugin)
+- [Scale-Aware Monocular Depth Prediction for SLAM in Canonical Space - Panagiotis Petropoulakis](https://github.com/PetropoulakisPanagiotis/thesis)
+
+These repositories served as documentation references and were not used as sources for the path-planning implementations.
+
 ## References
 
-A* algorithm
-
-Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A Formal Basis for the Heuristic Determination of Minimum Cost Paths. IEEE Transactions on Systems Science and Cybernetics, 4(2), 100–107.
-
-(https://doi.org/10.1109/TSSC.1968.300136)
-
-Additional educational references
-
-- Red Blob Games - Introduction to A*
-- PythonRobotics - State Lattice Planning
+- [Red Blob Games – Introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
+- [YouTube - Video 1](https://www.youtube.com/watch?v=8Vva0bnMIEI)
+- [YouTube - Video 2](https://www.youtube.com/watch?v=bZkzH5x0SKU)
+- [YouTube - Video 3](https://www.youtube.com/watch?v=QR3U1dgc5RE)
+- [YouTube - Video 4](https://www.youtube.com/watch?v=v_k6CiCWdOQ)
+- [Carnegie Mellon University - Robotics Tutorial (PDF)](https://www.cs.cmu.edu/~maxim/files/tutorials/robschooltutorial_oct10.pdf)
+- [Carnegie Mellon University Qatar - Path Planning (PDF)](https://web2.qatar.cmu.edu/~gdicaro/16311-Fall17/slides/16311-26-PathPlanning-1.pdf)
