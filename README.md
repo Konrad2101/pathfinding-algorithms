@@ -70,7 +70,7 @@ The planner uses seven motion primitives:
 | `B1`      | Move backward one cell |
 | `L45`     | Rotate left by 45° |
 | `R45`     | Rotate right by 45° |
-| `FL45'    | Rotate left by 45°, then move forward |
+| `FL45`    | Rotate left by 45°, then move forward |
 | `FR45`    | Rotate right by 45°, then move forward |
 
 The planner minimizes total movement costs, including geometric distance, turning penalties, and reversing penalties.
